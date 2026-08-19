@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Student Dashboard | Child Profile</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Bootstrap CSS & Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Nunito', sans-serif;
+    background-color: #fce4ec;
+    padding-top: 70px; /* space for floating toolbar */
+}
+
+/* Floating Toolbar */
+.toolbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: #ec407a;
+    color: white;
+    padding: 12px 30px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    z-index: 1000;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+.toolbar .btn { margin-left: 10px; }
+
+/* Container */
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Section Cards */
+.section {
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+.section:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+/* Profile Header */
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #f0cce6;
+}
+
+.profile-header img {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    border: 4px solid #ec407a;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.profile-header img.editable:hover { opacity: 0.8; }
+
+.profile-header h2 input,
+.profile-header p input,
+.profile-header select {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: #333;
+    font-size: inherit;
+}
+
+input.editable, select.editable {
+    border: 2px solid #ec407a;
+    background-color: #fff0f6;
+    border-radius: 6px;
+    pointer-events: auto;
+}
+
+/* Table Styling */
+table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+table th, table td { text-align: left; padding: 12px; }
+table th { background-color: #fce4ec; width: 30%; border-radius: 6px 0 0 6px; }
+input, select { width: 100%; padding: 6px; font-size: 15px; border: 1px solid #ccc; border-radius: 6px; }
+
+/* Buttons */
+.btn {
+    padding: 10px 20px;
+    background: linear-gradient(90deg,#ec407a,#f06292);
+    border-radius: 50px;
+    color: white;
+    border: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+.btn:hover { background: linear-gradient(90deg,#f06292,#ec407a); transform: translateY(-2px); }
+
+/* Collapsible Section */
+.section h3 { cursor: pointer; display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.section-content { transition: 0.3s; }
+</style>
+</head>
+
+<body>
+
+<!-- Floating Toolbar -->
+<div class="toolbar">
+    <button class="btn" id="editSaveBtn">Edit Profile</button>
+    <button class="btn" id="cancelBtn" style="display:none;">Cancel</button>
+</div>
+
+<div class="container">
+
+    <!-- Profile Overview -->
+    <div class="section">
+        <div class="profile-header">
+            <img id="profileImage" src="profile.png" alt="Student Photo">
+            <input type="file" id="imageInput" accept="image/*" hidden>
+            <div>
+                <h2><input id="name" value="Kamalperara" disabled></h2>
+                <p>Student ID: <input id="studentId" value="STU10" disabled></p>
+                <p>Class: 
+                    <input id="classDisplay" value="Rose" disabled>
+                    <select id="classSelect" class="editable" style="display:none;">
+                        <option value="Rose">Rose</option>
+                        <option value="Lily">Lily</option>
+                        <option value="Orchid">Orchid</option>
+                        <option value="">Sunflower</option>
+                    </select>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Personal Details -->
+    <div class="section">
+        <h3 onclick="toggleSection(this)">Personal Details <i class="bi bi-caret-down-fill"></i></h3>
+        <div class="section-content">
+            <table>
+                <tr><th>Date of Birth</th><td><input id="dob" type="date" value="2010-03-12" disabled></td></tr>
+                <tr><th>Gender</th>
+                    <td>
+                        <input id="genderDisplay" value="Female" disabled>
+                        <select id="genderSelect" class="editable" style="display:none;">
+                            <option value="Female">Female</option>
+                            <option value="Male">Male</option>
+                            
+                        </select>
+                    </td>
+                </tr>
+                <tr><th>Blood Group</th><td><input id="blood" value="O+" disabled></td></tr>
+                <tr><th>Address</th><td><input id="address" value="No 45, Main Road, Colombo" disabled></td></tr>
+            </table>
+        </div>
+    </div>
+
+    <!-- Parent / Guardian Details -->
+    <div class="section">
+        <h3 onclick="toggleSection(this)">Parent / Guardian Details <i class="bi bi-caret-down-fill"></i></h3>
+        <div class="section-content">
+            <table>
+                <tr><th>Parent Name</th><td><input id="parent" value="Mr. Abeysundara" disabled></td></tr>
+                <tr><th>Relationship</th><td><input id="relation" value="Father" disabled></td></tr>
+                <tr><th>Contact Number</th><td><input id="contact" value="077-1234567" disabled></td></tr>
+                <tr><th>Email</th><td><input id="email" type="email" value="parent@email.com" disabled></td></tr>
+            </table>
+        </div>
+    </div>
+
+    <!-- Academic Information -->
+    <div class="section">
+        <h3 onclick="toggleSection(this)">Academic Information <i class="bi bi-caret-down-fill"></i></h3>
+        <div class="section-content">
+            <table>
+                <tr><th>Medium</th><td><input id="medium" value="English" disabled></td></tr>
+                <tr><th>Admission Date</th><td><input id="admission" type="date" value="2022-01-15" disabled></td></tr>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<script>
+// Original Data
+let originalData = {};
+let editMode = false;
+
+// Load profile from localStorage
+function loadProfile() {
+    const data = JSON.parse(localStorage.getItem("profile"));
+    if(data){
+        Object.keys(data).forEach(key=>{
+            const el = document.getElementById(key);
+            if(el) el.value = data[key];
+        });
+        document.getElementById("profileImage").src = data.profileImage || "profile.png";
+    }
+    saveOriginalData();
+}
+
+// Save original data
+function saveOriginalData(){
+    const inputs = document.querySelectorAll("input, select");
+    inputs.forEach(i=> originalData[i.id] = i.value);
+    originalData['profileImage'] = document.getElementById("profileImage").src;
+}
+
+// Toggle edit/save
+function toggleEdit(){
+    editMode = !editMode;
+
+    const inputs = document.querySelectorAll("input, select");
+    inputs.forEach(i=>{
+        if(i.tagName === "INPUT") i.disabled = !editMode;
+        if(editMode) i.classList.add("editable");
+        else i.classList.remove("editable");
+    });
+
+    // Toggle class dropdown
+    document.getElementById("classDisplay").style.display = editMode ? "none" : "inline-block";
+    document.getElementById("classSelect").style.display = editMode ? "inline-block" : "none";
+    document.getElementById("classSelect").value = document.getElementById("classDisplay").value;
+
+    // Toggle gender dropdown
+    document.getElementById("genderDisplay").style.display = editMode ? "none" : "inline-block";
+    document.getElementById("genderSelect").style.display = editMode ? "inline-block" : "none";
+    document.getElementById("genderSelect").value = document.getElementById("genderDisplay").value;
+
+    const profileImg = document.getElementById("profileImage");
+    if(editMode) profileImg.classList.add("editable");
+    else profileImg.classList.remove("editable");
+
+    document.getElementById("cancelBtn").style.display = editMode ? "inline-block" : "none";
+    document.getElementById("editSaveBtn").textContent = editMode ? "Save Profile" : "Edit Profile";
+
+    if(!editMode) saveProfile();
+}
+
+// Cancel changes
+function cancelEdit(){
+    const inputs = document.querySelectorAll("input, select");
+    inputs.forEach(i=>{
+        if(originalData[i.id]) i.value = originalData[i.id];
+        i.disabled = true;
+        i.classList.remove("editable");
+    });
+    document.getElementById("profileImage").src = originalData['profileImage'];
+    document.getElementById("editSaveBtn").textContent = "Edit Profile";
+    document.getElementById("cancelBtn").style.display = "none";
+    document.getElementById("profileImage").classList.remove("editable");
+    editMode = false;
+
+    // Reset dropdowns to original
+    document.getElementById("classDisplay").style.display = "inline-block";
+    document.getElementById("classSelect").style.display = "none";
+    document.getElementById("genderDisplay").style.display = "inline-block";
+    document.getElementById("genderSelect").style.display = "none";
+}
+
+// Save profile
+function saveProfile(){
+    // Sync dropdowns back to inputs
+    document.getElementById("classDisplay").value = document.getElementById("classSelect").value;
+    document.getElementById("genderDisplay").value = document.getElementById("genderSelect").value;
+
+    const data = {};
+    const inputs = document.querySelectorAll("input, select");
+    inputs.forEach(i=> data[i.id] = i.value);
+    data['profileImage'] = document.getElementById("profileImage").src;
+    localStorage.setItem("profile", JSON.stringify(data));
+    saveOriginalData();
+}
+
+// Profile image upload
+document.getElementById("profileImage").onclick = ()=>{
+    if(editMode) document.getElementById("imageInput").click();
+};
+document.getElementById("imageInput").onchange = ()=>{
+    const file = document.getElementById("imageInput").files[0];
+    if(!file) return;
+    const reader = new FileReader();
+    reader.onload = ()=> document.getElementById("profileImage").src = reader.result;
+    reader.readAsDataURL(file);
+};
+
+// Buttons
+document.getElementById("editSaveBtn").onclick = toggleEdit;
+document.getElementById("cancelBtn").onclick = cancelEdit;
+
+// Collapsible sections
+function toggleSection(el){
+    const content = el.nextElementSibling;
+    if(content.style.display === "none" || content.style.display === "") content.style.display = "block";
+    else content.style.display = "none";
+}
+
+// Initialize
+loadProfile();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Student Attendance | Teacher</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Bootstrap & Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+body {
+  font-family: 'Nunito', sans-serif;
+  background: pink;
+}
+
+h4 i {
+  color:pink;
+}
+
+.card {
+  border-radius: 1rem;
+  border: none;
+}
+
+.table {
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+.table thead {
+  background: #e9ecef;
+  font-weight: 600;
+}
+
+.table tbody tr:hover {
+  background: #f1f3f5;
+  transition: 0.3s;
+}
+
+.percent-badge {
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.btn-save {
+  background: linear-gradient(135deg, #0d6efd, #6610f2);
+  border: none;
+  color: #fff;
+}
+
+.btn-save i {
+  margin-right: 5px;
+}
+
+.date-card {
+  border-radius: 0.75rem;
+  padding: 15px;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+</style>
+</head>
+
+<body>
+
+<div class="container my-5">
+
+  <div class="card shadow-sm">
+    <div class="card-body">
+
+      <h2> Student Attendance</h2>
+
+      <!-- Date Picker -->
+      <div class="row mb-4">
+        <div class="col-md-4">
+          <div class="date-card">
+            <label class="form-label fw-semibold">Select Date</label>
+            <input type="date" id="attendanceDate" class="form-control">
+          </div>
+        </div>
+      </div>
+
+      <!-- Attendance Table -->
+      <div class="table-responsive shadow-sm rounded">
+        <table class="table table-bordered text-center align-middle">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Student Name</th>
+              <th>Present</th>
+              <th>Absent</th>
+              <th>Late</th>
+              <th>Attendance %</th>
+            </tr>
+          </thead>
+          <tbody id="attendanceTable"></tbody>
+        </table>
+      </div>
+
+      <!-- Save Button -->
+      <div class="text-end mt-3">
+        <button class="btn btn-save" onclick="saveAttendance()">
+          <i class="bi bi-save"></i> Save Attendance
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+<script>
+
+/* STUDENT LIST */
+const students = [
+  { id: 1, name: "Amaya Perera" },
+  { id: 2, name: "Kavindu Silva" },
+  { id: 3, name: "Nethmi Fernando" },
+  { id: 4, name: "Sahan Jayasinghe" }
+];
+
+const table = document.getElementById("attendanceTable");
+const dateInput = document.getElementById("attendanceDate");
+
+/* LOAD STUDENTS */
+function loadStudents(existingData = {}) {
+  table.innerHTML = "";
+  students.forEach((s, i) => {
+    const status = existingData[s.id] || "Present";
+    const percent = calculatePercentage(s.id);
+
+    table.innerHTML += `
+      <tr>
+        <td>${i+1}</td>
+        <td class="text-start ps-3">${s.name}</td>
+        <td><input type="radio" name="s${s.id}" value="Present" ${status==="Present"?"checked":""}></td>
+        <td><input type="radio" name="s${s.id}" value="Absent" ${status==="Absent"?"checked":""}></td>
+        <td><input type="radio" name="s${s.id}" value="Late" ${status==="Late"?"checked":""}></td>
+        <td>
+          <span class="badge bg-primary percent-badge">${percent}%</span>
+        </td>
+      </tr>`;
+  });
+}
+
+/* SAVE ATTENDANCE */
+function saveAttendance() {
+  if (!dateInput.value) {
+    alert("Please select a date");
+    return;
+  }
+
+  const attendance = {};
+  students.forEach(s => {
+    const status = document.querySelector(`input[name="s${s.id}"]:checked`).value;
+    attendance[s.id] = status;
+  });
+
+  let records = JSON.parse(localStorage.getItem("attendance")) || {};
+  records[dateInput.value] = attendance;
+  localStorage.setItem("attendance", JSON.stringify(records));
+
+  alert("Attendance saved successfully");
+  loadStudents(attendance);
+}
+
+/* LOAD PREVIOUS ATTENDANCE */
+dateInput.addEventListener("change", () => {
+  let records = JSON.parse(localStorage.getItem("attendance")) || {};
+  loadStudents(records[dateInput.value] || {});
+});
+
+/* CALCULATE ATTENDANCE % */
+function calculatePercentage(studentId) {
+  let records = JSON.parse(localStorage.getItem("attendance")) || {};
+  let total = 0, present = 0;
+
+  for (let date in records) {
+    total++;
+    if (records[date][studentId] === "Present") present++;
+  }
+
+  if (total === 0) return 0;
+  return Math.round((present / total) * 100);
+}
+
+/* INITIAL LOAD */
+loadStudents();
+</script>
+
+</body>
+</html>

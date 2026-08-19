@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Enrollment Form | Co-Op Preschool</title>
+
+<!-- Bootstrap & Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+
+<style>
+body{
+    background: #ffd6e0;
+    font-family:'Nunito', sans-serif;
+    padding-top:140px; /* IMPORTANT for fixed header */
+}
+
+/* PAGE TITLE BAR */
+.page-title{
+    background:#ff66a3;
+    color:#fff;
+    padding:15px;
+    text-align:center;
+    font-size:24px;
+    font-weight:700;
+    margin-bottom:30px;
+}
+
+/* FORM CARD */
+.form-card{
+    border-radius:20px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.1);
+}
+
+/* SECTION TITLE */
+.section-title{
+    font-size:20px;
+    font-weight:700;
+    color:#ff66a3;
+    margin-top:30px;
+}
+
+/* FOOTER SPACING */
+footer{
+    margin-top:60px;
+}
+</style>
+</head>
+
+<body>
+
+
+<!-- PAGE TITLE -->
+<div class="page-title">Student Enrollment Form</div>
+
+<!-- ===== FORM ===== -->
+<div class="container mb-5">
+<div class="card form-card p-4">
+<form>
+
+<!-- STUDENT INFO -->
+<div class="section-title">Student Information</div>
+<div class="row g-3 mt-2">
+  <div class="col-md-4">
+    <label class="fw-bold">First Name</label>
+    <input type="text" class="form-control" required>
+  </div>
+  <div class="col-md-4">
+    <label class="fw-bold">Middle Name</label>
+    <input type="text" class="form-control">
+  </div>
+  <div class="col-md-4">
+    <label class="fw-bold">Last Name</label>
+    <input type="text" class="form-control" required>
+  </div>
+  <div class="col-md-4">
+    <label class="fw-bold">Birth Date</label>
+    <input type="date" class="form-control" required>
+  </div>
+  <div class="col-md-4">
+    <label class="fw-bold d-block">Gender</label>
+    <div class="form-check form-check-inline">
+      <input type="radio" name="gender" class="form-check-input" required>
+      <label class="form-check-label">Male</label>
+    </div>
+    <div class="form-check form-check-inline">
+      <input type="radio" name="gender" class="form-check-input">
+      <label class="form-check-label">Female</label>
+    </div>
+  </div>
+</div>
+
+<!-- PARENT INFO -->
+<div class="section-title">Parent Information</div>
+<div class="row g-3 mt-2">
+  <div class="col-md-6">
+    <label class="fw-bold">Parent Name</label>
+    <input type="text" class="form-control" required>
+  </div>
+  <div class="col-md-6">
+    <label class="fw-bold">Relationship</label>
+    <input type="text" class="form-control" required>
+  </div>
+  <div class="col-md-6">
+    <label class="fw-bold">Email</label>
+    <input type="email" class="form-control" required>
+  </div>
+  <div class="col-md-6">
+    <label class="fw-bold">Phone Number</label>
+    <input type="text" class="form-control" required>
+  </div>
+</div>
+
+<!-- ADDRESS -->
+<div class="section-title">Address</div>
+<div class="row g-3 mt-2">
+  <div class="col-md-6">
+    <label class="fw-bold">Street Address Line 1</label>
+    <input type="text" class="form-control" required>
+  </div>
+  <div class="col-md-6">
+    <label class="fw-bold">Street Address Line 2</label>
+    <input type="text" class="form-control">
+  </div>
+  <div class="col-md-4">
+    <label class="fw-bold">City</label>
+    <input type="text" class="form-control" required>
+  </div>
+  <div class="col-md-4">
+    <label class="fw-bold">State / Province</label>
+    <input type="text" class="form-control" required>
+  </div>
+</div>
+
+<!-- PHOTO -->
+<div class="section-title">Upload Student Photo</div>
+<div class="row g-3 mt-2">
+  <div class="col-md-6">
+    <input type="file" class="form-control" accept="image/*" required>
+  </div>
+</div>
+
+<!-- BUTTONS -->
+<div class="text-center mt-4">
+  <button type="reset" class="btn btn-secondary me-2">Reset</button>
+  <button type="submit" class="btn btn-success px-4">Submit</button>
+</div>
+
+</form>
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

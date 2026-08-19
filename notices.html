@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Announcements</title>
+
+<!-- Bootstrap & Icons -->
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+:root{
+    --primary:#e84393;
+    --secondary:#ff6fb5;
+    --light-pink:#fff0f6;
+}
+
+/* BODY */
+body{
+    font-family:'Nunito',sans-serif;
+    background: linear-gradient(135deg,#ffe6f0,#ffd6e0,#fbc2eb);
+    min-height:100vh;
+}
+
+/* NAVBAR */
+.navbar{
+    background: linear-gradient(135deg,#ff6fb5,#e84393) !important;
+    box-shadow:0 10px 30px rgba(0,0,0,0.15);
+}
+
+.navbar .nav-link{
+    color:white !important;
+    transition:0.3s;
+}
+
+.navbar .nav-link:hover{
+    transform:translateY(-2px);
+}
+
+/* PAGE TITLE */
+h2{
+    font-weight:800;
+    margin-top:30px;
+    margin-bottom:30px;
+    text-align:center;
+    color:#d63384;
+}
+
+/* GLASS CARD */
+.notice-card{
+    border-radius:20px;
+    padding:25px;
+    margin-bottom:25px;
+    background:rgba(255,255,255,0.85);
+    backdrop-filter:blur(10px);
+    box-shadow:0 15px 40px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+
+.notice-card:hover{
+    transform:translateY(-5px);
+}
+
+/* CALENDAR */
+.calendar-day{
+    min-height:95px;
+    background:white;
+    border-radius:15px;
+    padding:8px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.08);
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.calendar-day:hover{
+    transform:scale(1.05);
+    background:var(--light-pink);
+}
+
+.calendar-day.has-event{
+    background:#ffe6ef;
+    border:2px solid var(--primary);
+}
+
+/* EVENT BADGE */
+.event-badge{
+    display:block;
+    background:linear-gradient(135deg,#e84393,#fd79a8);
+    color:#fff;
+    border-radius:20px;
+    padding:4px 8px;
+    font-size:0.7rem;
+    margin-top:5px;
+}
+
+/* WEEK HEADER */
+.row.fw-bold{
+    background:white;
+    border-radius:10px;
+    padding:8px 0;
+}
+
+/* ANNOUNCEMENT CARD STYLE */
+.announcement-card{
+    background:white;
+    border-radius:20px;
+    padding:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.08);
+    transition:0.3s;
+    position:relative;
+    overflow:hidden;
+}
+
+.announcement-card::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:6px;
+    height:100%;
+    background:linear-gradient(#e84393,#fd79a8);
+}
+
+.announcement-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 15px 40px rgba(232,67,147,0.3);
+}
+
+.announcement-card h6{
+    font-weight:700;
+    color:#d63384;
+}
+
+.announcement-card small{
+    color:#888;
+}
+
+/* BUTTONS */
+.btn-outline-secondary{
+    border-radius:30px;
+    transition:0.3s;
+}
+
+.btn-outline-secondary:hover{
+    background:var(--primary);
+    color:white;
+}
+
+/* FOOTER */
+footer{
+    margin-top:60px;
+}
+</style>
+</head>
+
+<body>
+<div class="fixed-top">
+  <div class="bg-light py-2">
+    <div class="container d-flex justify-content-end gap-3">
+
+      <div class="input-group w-auto">
+        <input type="search" class="form-control" placeholder="Search">
+        <a href="search.htm" class="btn btn-primary">
+          <i class="fa fa-search"></i>
+        </a>
+      </div>
+
+      <a href="help.html" class="btn btn-outline-secondary btn-sm">
+        <i class="fa-solid fa-circle-question"></i> Help
+      </a>
+
+      <a href="notifications.html" class="btn btn-outline-secondary btn-sm">
+        <i class="fa-solid fa-bell"></i>
+      </a>
+
+      <a href="profile.html" class="btn btn-outline-secondary btn-sm">
+        <i class="fa-solid fa-user"></i>
+      </a>
+
+    </div>
+  </div>
+
+  <nav class="navbar navbar-expand-lg navbar-light" style="background-color:pink;">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <img src="images/logo5.png" width="45" class="me-2">
+        <strong>Co-Op Preschool</strong>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+        <ul class="navbar-nav gap-3">
+          <li class="nav-item"><a class="nav-link fw-bold" href="home.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link fw-bold" href="aboutus.html">About Us</a></li>
+          <li class="nav-item"><a class="nav-link fw-bold" href="gallery.html">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link fw-bold" href="events.html">Events</a></li>
+          <li class="nav-item"><a class="nav-link fw-bold" href="notices.html">Notices</a></li>
+          <li class="nav-item"><a class="nav-link fw-bold" href="contactus.html">Contact</a></li>
+          <li class="nav-item"><a class="nav-link fw-bold" href="login.html">Login</a></li>
+          <li class="nav-item"><a class="nav-link fw-bold" href="register.html">Register</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</div>
+<br>
+<br>
+<br>
+
+<!-- MAIN CONTENT -->
+
+<h2 class="text-center">Announcements</h2>
+
+<!-- CALENDAR -->
+<div class="notice-card bg-light mb-4">
+  <div class="card-icon">
+    <i class="fa-solid fa-calendar-days"></i>
+  </div>
+
+  <div class="w-100">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <button class="btn btn-outline-secondary btn-sm" onclick="changeMonth(-1)">
+        <i class="fa fa-chevron-left"></i>
+      </button>
+      <h5 id="monthYear" class="mb-0"></h5>
+      <button class="btn btn-outline-secondary btn-sm" onclick="changeMonth(1)">
+        <i class="fa fa-chevron-right"></i>
+      </button>
+    </div>
+
+    <!-- WEEK DAYS -->
+    <div class="row text-center fw-bold border-bottom pb-2">
+      <div class="col border-end">Sun</div>
+      <div class="col border-end">Mon</div>
+      <div class="col border-end">Tue</div>
+      <div class="col border-end">Wed</div>
+      <div class="col border-end">Thu</div>
+      <div class="col border-end">Fri</div>
+      <div class="col">Sat</div>
+    </div>
+
+    <!-- CALENDAR GRID -->
+    <div id="calendarGrid"></div>
+  </div>
+</div>
+
+<!-- ANNOUNCEMENTS LIST -->
+<div class="row" id="announcementsContainer"></div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+let announcements = [
+ {title:'Welcome Back!', content:'School opens from Jan 5th.', type:'general', date:'2025-01-05'},
+ {title:'Parent Meeting', content:'Meeting on Jan 10th at 9AM.', type:'event', date:'2025-01-10'},
+ {title:'Holiday Reminder', content:'School closed for New Year.', type:'reminder', date:'2025-01-01'},
+ {title:'Art Competition', content:'Annual art competition.', type:'announcement', date:'2025-01-20'},
+ {title:'Sports Day', content:'Wear sports uniform.', type:'event', date:'2025-01-25'},
+ {title:'Fee Reminder', content:'Fee deadline Jan 15.', type:'reminder', date:'2025-01-15'}
+];
+
+const announcementsContainer = document.getElementById('announcementsContainer');
+let currentDate = new Date();
+
+function renderAnnouncements(filterDate=null){
+ announcementsContainer.innerHTML='';
+ let data = filterDate ? announcements.filter(a=>a.date===filterDate) : announcements;
+
+ if(!data.length){
+   announcementsContainer.innerHTML=`<div class="text-muted">No announcements</div>`;
+   return;
+ }
+
+ data.forEach(a=>{
+   announcementsContainer.innerHTML+=`
+   <div class="col-md-6">
+    <div class="notice-card bg-light">
+      <div class="card-icon"><i class="fa fa-bullhorn"></i></div>
+      <div>
+        <h6>${a.title}</h6>
+        <p class="small text-muted">${a.content}</p>
+        <small>${a.date}</small>
+      </div>
+    </div>
+   </div>`;
+ });
+}
+
+function renderCalendar(){
+ const grid = document.getElementById('calendarGrid');
+ grid.innerHTML='';
+ const year=currentDate.getFullYear();
+ const month=currentDate.getMonth();
+
+ document.getElementById('monthYear').textContent = currentDate.toLocaleString('default',{month:'long', year:'numeric'});
+
+ const firstDay = new Date(year, month, 1).getDay();
+ const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+ let weekRow = document.createElement('div');
+ weekRow.className = 'row g-2 mb-2 text-center';
+
+ // Add empty cells before first day
+for(let i=0;i<firstDay;i++){
+ let col = document.createElement('div');
+ col.className='col';
+ weekRow.appendChild(col);
+}
+
+for(let day=1; day<=daysInMonth; day++){
+ let dateStr = `${year}-${String(month+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+ let events = announcements.filter(a=>a.date===dateStr);
+ let col = document.createElement('div');
+ col.className='col';
+
+ let dayDiv = document.createElement('div');
+ dayDiv.className = 'calendar-day' + (events.length?' has-event':'');
+ dayDiv.innerHTML = `<small>${day}</small>` + events.map(e=>`<span class="event-badge">${e.title}</span>`).join('');
+ dayDiv.onclick = ()=>renderAnnouncements(dateStr);
+
+ col.appendChild(dayDiv);
+ weekRow.appendChild(col);
+
+ // If Saturday or last day, append week row
+ if((firstDay + day)%7===0 || day===daysInMonth){
+   grid.appendChild(weekRow);
+   weekRow = document.createElement('div');
+   weekRow.className='row g-2 mb-2 text-center';
+ }
+}
+}
+
+function changeMonth(step){
+ currentDate.setMonth(currentDate.getMonth()+step);
+ renderCalendar();
+}
+
+renderCalendar();
+renderAnnouncements();
+</script>
+<footer class="text-white pt-3 pb-0" style="background: linear-gradient(135deg, #ff66a3, #6a5acd); width:100%;">
+    <div class="container">
+        <div class="row justify-content-start">
+            <div class="col-12 col-md-4 mb-3">
+                <h4 class="fw-bold mb-2">Co-op Preschool</h4>
+                <p><b>We inspire little minds to explore, learn, and grow in a safe and fun environment.</b></p>
+            </div>
+            <div class="col-12 col-md-2 mb-3">
+                <h5 class="text-uppercase mb-4 fw-bold">Quick Links</h5>
+                <ul class="list-unstyled">
+                    <li><a href="Home.html" class="text-white text-decoration-none"><b>Home</b></a></li>
+                    <li><a href="Gallery.html" class="text-white text-decoration-none"><b>Gallery</b></a></li>
+                    <li><a href="events.html" class="text-white text-decoration-none"><b>Events</b></a></li>
+                    <li><a href="aboutus.html" class="text-white text-decoration-none"><b>About Us</b></a></li>
+                    <li><a href="contactus.html" class="text-white text-decoration-none"><b>Contact Us</b></a></li>
+                </ul>
+            </div>
+            <div class="col-12 col-md-2 mb-4">
+                <h5 class="text-uppercase mb-4 fw-bold">About Us</h5>
+                <p class="mb-0">📍 Hakmana, Matara</p>
+                <p class="mb-0">📞 +94 77 123 4567</p>
+                <p class="mb-1">✉ Cooppreschool.com</p>
+                <p class="fw-bold mb-1 mt-1">Social Media</p>
+                <div class="d-flex gap-3 fs-4">
+                    <i class="fa-brands fa-facebook"></i>
+                    <i class="fa-brands fa-instagram"></i>
+                    <i class="fa-brands fa-youtube"></i>
+                </div>
+            </div>
+            <div class="col-12 col-md-3 mb-3">
+                <h5 class="text-uppercase mb-3 fw-bold">Our Location</h5>
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3931.19857170552!2d80.6648!3d5.9830!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae138c7b582f4a9%3A0x49d418a3d0f8d8f4!2sHakmana!5e0!3m2!1sen!2slk!4v1700000000000"
+                    width="100%" height="150" style="border:0; border-radius:10px;" allowfullscreen loading="lazy">
+                </iframe>
+            </div>
+        </div>
+    </div>
+
+    <div class="container-fluid text-center py-2 mt-3 bg-white">
+        <p class="mb-0 text-dark">© 2025 Preschool Management System. All rights reserved.</p>
+    </div>
+</footer>
+
+</body>
+</html>

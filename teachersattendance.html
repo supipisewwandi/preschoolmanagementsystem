@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Teacher Attendance</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+body{
+  font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color:#ffe6f0;
+}
+header{
+  background-color:#ff66aa;
+  color:white;
+  padding:10px 20px;
+  font-size:1.5rem;
+  font-weight:bold;
+  text-align:center;
+}
+.content{
+  padding:20px;
+}
+.card{
+  border-radius:15px;
+  margin-bottom:20px;
+  box-shadow:0 4px 6px rgba(0,0,0,0.1);
+}
+.card-header{
+  background-color:#ff66aa;
+  color:white;
+  font-weight:bold;
+  font-size:1.2rem;
+  border-top-left-radius:15px;
+  border-top-right-radius:15px;
+}
+.icon{
+  font-size:1.5rem;
+  margin-right:10px;
+}
+.badge-present{
+  background-color:#28a745;
+}
+.badge-absent{
+  background-color:#dc3545;
+}
+.badge-leave{
+  background-color:#ffc107;
+  color:#000;
+}
+.percent{
+  font-weight:bold;
+  color:#ff66aa;
+}
+</style>
+</head>
+
+<body>
+
+<header>Admin – Teacher Attendance</header>
+
+<div class="container-fluid">
+<div class="row">
+<div class="col-12 content">
+
+<!-- Date Selection -->
+<div class="card">
+  <div class="card-header">
+    <i class="bi bi-calendar-date-fill icon"></i>
+    Select Date
+  </div>
+  <div class="card-body">
+    <input type="date" class="form-control w-25">
+  </div>
+</div>
+
+<!-- Attendance Card -->
+<div class="card">
+  <div class="card-header">
+    <i class="bi bi-person-check-fill icon"></i>
+    Mark Teacher Attendance
+  </div>
+
+  <div class="card-body">
+    <ul class="list-group">
+
+      <li class="list-group-item d-flex justify-content-between align-items-center">
+        Ms. Anjali
+        <div>
+          <input type="radio" name="t1" onclick="calc(1,'P')"> Present
+          <input type="radio" name="t1" onclick="calc(1,'A')"> Absent
+          <input type="radio" name="t1" onclick="calc(1,'L')"> Leave
+          <span class="ms-3 percent" id="p1">0%</span>
+        </div>
+      </li>
+
+      <li class="list-group-item d-flex justify-content-between align-items-center">
+        Mr. Nimal
+        <div>
+          <input type="radio" name="t2" onclick="calc(2,'P')"> Present
+          <input type="radio" name="t2" onclick="calc(2,'A')"> Absent
+          <input type="radio" name="t2" onclick="calc(2,'L')"> Leave
+          <span class="ms-3 percent" id="p2">0%</span>
+        </div>
+      </li>
+
+      <li class="list-group-item d-flex justify-content-between align-items-center">
+        Ms. Kavindi
+        <div>
+          <input type="radio" name="t3" onclick="calc(3,'P')"> Present
+          <input type="radio" name="t3" onclick="calc(3,'A')"> Absent
+          <input type="radio" name="t3" onclick="calc(3,'L')"> Leave
+          <span class="ms-3 percent" id="p3">0%</span>
+        </div>
+      </li>
+
+    </ul>
+
+    <div class="text-end mt-3">
+      <button class="btn btn-success" onclick="saveAttendance()">
+  <i class="bi bi-check-circle-fill"></i> Save Attendance
+</button>
+
+    </div>
+  </div>
+</div>
+
+</div>
+</div>
+</div>
+
+<script>
+
+function saveAttendance(){
+  let records = [];
+
+  for(let i=1; i<=3; i++){
+    let radios = document.getElementsByName("t"+i);
+    let status = "";
+
+    for(let r of radios){
+      if(r.checked){
+        status = r.nextSibling.textContent.trim();
+      }
+    }
+
+    if(status === ""){
+      alert("Please mark attendance for all teachers");
+      return;
+    }
+
+    records.push("Teacher "+i+": "+status);
+  }
+
+  alert("Attendance Saved Successfully!\n\n" + records.join("\n"));
+}
+</script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+

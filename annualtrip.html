@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Annual Trip Full Details</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+ 
+  <style>
+    
+    body {
+    background-color: #ffd6e0; /* pastel pink like announcements page */
+    font-family: 'Nunito', sans-serif;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    
+}
+
+    /* Main content container */
+    .main-content {
+      flex: 1;
+    }
+.top-bar .input-group .form-control {
+      height: 36px;
+    }
+
+    /* Detail Container */
+    .detail-container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    .detail-title {
+      font-size: 36px;
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 10px;
+      color: #120f23;
+    }
+
+    .event-image {
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .section-heading-container {
+      display: flex;
+      align-items: center;
+      margin-top: 25px;
+      margin-bottom: 10px;
+    }
+
+    .section-number {
+      font-size: 24px;
+      font-weight: 800;
+      color: #6a5acd;
+      margin-right: 15px;
+      min-width: 40px;
+      text-align: right;
+    }
+
+    .section-heading-text {
+      font-size: 20px;
+      font-weight: 700;
+      color: #333;
+      border-bottom: 2px solid #f0f0f0;
+      padding-bottom: 2px;
+      width: 100%;
+    }
+
+    .detail-item p {
+      margin-bottom: 8px;
+      font-size: 17px;
+      padding-left: 55px;
+    }
+
+    .detail-item strong {
+      display: inline-block;
+      min-width: 150px;
+      font-weight: 700;
+      color: #21212591;
+    }
+
+    .event-description-lead, .note-text {
+      font-size: 17px;
+      text-align: center;
+      margin-bottom: 15px;
+      color: #0f0e0e;
+    }
+
+    .note-text {
+      text-align: left;
+      padding-left: 55px;
+    }
+
+    /* Footer */
+    footer {
+      background: linear-gradient(135deg, #ff66a3, #6a5acd);
+      color: #fff;
+      width: 100%;
+      flex-shrink: 0;
+    }
+
+    footer a {
+      color: #fff;
+    }
+
+    footer .social-icons i {
+      font-size: 1.5rem;
+    }
+
+    footer iframe {
+      border-radius: 10px;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="container d-flex justify-content-end gap-3">
+      <div class="input-group w-auto">
+        <input type="search" class="form-control" placeholder="Search">
+        <a href="search.htm" class="btn btn-primary"><i class="fa fa-search"></i></a>
+      </div>
+      <a href="help.html" class="btn btn-outline-secondary btn-sm"><i class="fa-solid fa-circle-question"></i> Help</a>
+      <a href="notifications.html" class="btn btn-outline-secondary btn-sm position-relative"><i class="fa-solid fa-bell"></i></a>
+      <a href="profile.html" class="btn btn-outline-secondary btn-sm"><i class="fa-solid fa-user"></i></a>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <img src="images/logo2.jpg" width="45" class="me-2">
+        <strong>Co-Op Preschool</strong>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+        <ul class="navbar-nav gap-3">
+          <li class="nav-item"><a class="nav-link fw-bold" href="home.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link fw-bold" href="gallery.html">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link fw-bold" href="events.html">Events</a></li>
+          <li class="nav-item"><a class="nav-link fw-bold" href="notices.html">Notices</a></li>
+          <li class="nav-item"><a class="nav-link fw-bold" href="aboutus.html">About Us</a></li>
+          <li class="nav-item"><a class="nav-link fw-bold" href="contactus.html">Contact</a></li>
+          <li class="nav-item"><a class="nav-link fw-bold" href="login.html">Login</a></li>
+          <li class="nav-item"><a class="nav-link fw-bold" href="register.html">Register</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <div class="container">
+      <div class="detail-container">
+        <h2 class="detail-title">Annual Trip</h2>
+        <p class="text-center lead" style="color: #0b0b0cd7; font-weight: 600;">Explore Nature and Wildlife!</p>
+
+        <div class="text-center">
+          <img src="images/trip.jpg" class="event-image" alt="Children enjoying an outdoor trip">
+        </div>
+
+        <p class="event-description-lead">
+          A memorable outdoor educational trip and a chance to explore nature and wildlife.
+        </p>
+
+        <div class="section-heading-container">
+          <span class="section-number"></span>
+          <span class="section-heading-text">Trip Details</span>
+        </div>
+
+        <div class="detail-item">
+          <p><strong>Date:</strong> 05 March 2026</p>
+          <p><strong>Time:</strong> Departure at 7.00 AM</p>
+          <p><strong>Venue:</strong> Pinnawala Elephant Orphanage</p>
+          <p><strong>Participants:</strong> Students, teachers, and selected parents</p>
+          <p><strong>Coordinator:</strong> Mrs. P. Fernando (Head Teacher)</p>
+        </div>
+
+        <div class="section-heading-container">
+          <span class="section-number"></span>
+          <span class="section-heading-text">Important</span>
+        </div>
+
+        <p class="note-text mt-2">
+          Please bring water bottles and hats. Breakfast will be provided. The bus will return by 6:00 PM.
+        </p>
+
+        <div class="text-center mt-5">
+          <a href="events.html" class="btn btn-lg text-white" style="background-color:#cc318c; border:none;">
+            Back to Events
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="pt-3 pb-0">
+    <div class="container">
+      <div class="row justify-content-start">
+        <div class="col-12 col-md-4 mb-3">
+          <h4 class="fw-bold mb-2">Co-op Preschool</h4>
+          <p><b>We inspire little minds to explore, learn, and grow in a safe and fun environment.</b></p>
+        </div>
+        <div class="col-12 col-md-2 mb-3">
+          <h5 class="text-uppercase mb-4 fw-bold">Quick Links</h5>
+          <ul class="list-unstyled">
+            <li><a href="Home.html"><b>Home</b></a></li>
+            <li><a href="Gallery.html"><b>Gallery</b></a></li>
+            <li><a href="events.html"><b>Events</b></a></li>
+            <li><a href="aboutus.html"><b>About Us</b></a></li>
+            <li><a href="contactus.html"><b>Contact Us</b></a></li>
+          </ul>
+        </div>
+        <div class="col-12 col-md-2 mb-4">
+          <h5 class="text-uppercase mb-4 fw-bold">About Us</h5>
+          <p class="mb-0">📍 Hakmana, Matara</p>
+          <p class="mb-0">📞 +94 77 123 4567</p>
+          <p class="mb-1">✉ Cooppreschool.com</p>
+          <p class="fw-bold mb-1 mt-1">Social Media</p>
+          <div class="d-flex gap-3 social-icons">
+            <i class="fa-brands fa-facebook"></i>
+            <i class="fa-brands fa-instagram"></i>
+            <i class="fa-brands fa-youtube"></i>
+          </div>
+        </div>
+        <div class="col-12 col-md-3 mb-3">
+          <h5 class="text-uppercase mb-3 fw-bold">Our Location</h5>
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3931.19857170552!2d80.6648!3d5.9830!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae138c7b582f4a9%3A0x49d418a3d0f8d8f4!2sHakmana!5e0!3m2!1sen!2slk!4v1700000000000"
+            width="100%" height="150" style="border:0;" allowfullscreen loading="lazy">
+          </iframe>
+        </div>
+      </div>
+    </div>
+
+    <div class="container-fluid text-center py-2 mt-3 bg-white text-dark">
+      <p class="mb-0">© 2025 Preschool Management System. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

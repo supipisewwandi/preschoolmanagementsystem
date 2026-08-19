@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Student activity management</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+body {
+  background-color: #ffe6f0;
+  font-family: 'Segoe UI', sans-serif;
+}
+.btn {
+  transition: all 0.3s ease;
+}
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+</style>
+</head>
+
+<body>
+
+<div class="container mt-5">
+<div id="teacherOnly">
+
+<div id="successAlert" class="alert alert-success d-none text-center rounded-pill">
+  <i class="bi bi-check-circle-fill"></i>
+  <span id="alertText">Activity added successfully!</span>
+</div>
+
+<div class="card shadow-lg border-0 rounded-4">
+  <div class="card-header text-white fw-bold fs-5"
+       style="background:linear-gradient(135deg,#ff7eb3,#ff65a3);">
+    <i class="bi bi-pencil-square"></i> Student Activities
+  </div>
+
+  <div class="card-body p-4">
+    <form id="homeworkForm">
+
+      <input type="hidden" id="editIndex">
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Subject</label>
+        <select id="subject" class="form-select rounded-pill" required>
+          <option value="" disabled selected>Select subject</option>
+          <option>Art</option>
+          <option>English</option>
+          <option>Math</option>
+          <option>Music</option>
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Homework Details</label>
+        <textarea id="details" class="form-control rounded-4" rows="3" required></textarea>
+      </div>
+
+      <div class="mb-4">
+        <label class="form-label fw-semibold">Due Date</label>
+        <input type="date" id="date" class="form-control rounded-pill" required>
+      </div>
+
+      <div class="d-flex justify-content-end gap-3">
+        <button type="reset" class="btn btn-outline-secondary rounded-pill px-4">
+          Clear
+        </button>
+        <button type="submit" class="btn btn-success rounded-pill px-4" id="submitBtn">
+          <i class="bi bi-check-circle-fill"></i> Add Homework
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>
+
+<div class="card mt-4 shadow border-0 rounded-4">
+  <div class="card-header bg-warning text-white fw-bold">
+    <i class="bi bi-journal-text"></i> Homework List
+  </div>
+
+  <div class="card-body">
+    <ul class="list-group" id="homeworkList"></ul>
+  </div>
+</div>
+
+</div>
+</div>
+
+<script>
+const userRole = "teacher";
+if (userRole !== "teacher") {
+  document.getElementById("teacherOnly").style.display = "none";
+}
+
+const form = document.getElementById("homeworkForm");
+const homeworkList = document.getElementById("homeworkList");
+const alertBox = document.getElementById("successAlert");
+const alertText = document.getElementById("alertText");
+const submitBtn = document.getElementById("submitBtn");
+
+let homeworks = [];
+
+form.addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const subjectValue = document.getElementById("subject").value;
+  const detailsValue = document.getElementById("details").value;
+  const dateValue = document.getElementById("date").value;
+  const editIndex = document.getElementById("editIndex").value;
+
+  if (editIndex === "") {
+    homeworks.push({ subject: subjectValue, details: detailsValue, date: dateValue });
+    alertText.textContent = "Homework added successfully!";
+  } else {
+    homeworks[editIndex] = { subject: subjectValue, details: detailsValue, date: dateValue };
+    alertText.textContent = "Homework updated successfully!";
+    submitBtn.innerHTML = `<i class="bi bi-check-circle-fill"></i> Add Homework`;
+    document.getElementById("editIndex").value = "";
+  }
+
+  form.reset();
+  showAlert();
+  renderList();
+});
+
+function renderList() {
+  homeworkList.innerHTML = "";
+  homeworks.forEach((hw, index) => {
+    homeworkList.innerHTML += 
+      <li class="list-group-item d-flex justify-content-between align-items-center rounded-3 mb-2">
+        <span>
+          <strong>${hw.subject}:</strong> ${hw.details}
+          <small class="text-muted">Due: ${hw.date}</small>
+        </span>
+        <div>
+          <button class="btn btn-sm btn-outline-primary me-2"
+                  onclick="editHomework(${index})">
+            <i class="bi bi-pencil"></i>
+          </button>
+          <button class="btn btn-sm btn-outline-danger"
+                  onclick="deleteHomework(${index})">
+            <i class="bi bi-trash"></i>
+          </button>
+        </div>
+      </li>;
+  });
+}
+
+function editHomework(index) {
+  const hw = homeworks[index];
+  document.getElementById("subject").value = hw.subject;
+  document.getElementById("details").value = hw.details;
+  document.getElementById("date").value = hw.date;
+  document.getElementById("editIndex").value = index;
+  submitBtn.innerHTML = `<i class="bi bi-pencil"></i> Update Homework`;
+}
+
+function deleteHomework(index) {
+  const confirmDelete = confirm("Are you sure you want to delete this homework?");
+  if (confirmDelete) {
+    homeworks.splice(index, 1);
+    renderList();
+  }
+}
+
+function showAlert() {
+  alertBox.classList.remove("d-none");
+  setTimeout(() => alertBox.classList.add("d-none"), 2000);
+}
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

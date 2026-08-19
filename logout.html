@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Logout | Co-Op Preschool</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Bootstrap & Icons -->
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+
+<style>
+body{
+    background: linear-gradient(to right, #74ebd5, #acb6e5);
+    min-height: 100vh;
+    display:flex;
+    flex-direction: column;
+}
+
+/* Header & Footer spacing */
+body > .card.logout-card {
+    margin-top: 8rem;
+}
+
+/* Logout Card */
+.logout-card{
+    border-radius:15px;
+    padding:30px;
+    width:100%;
+    max-width:420px;
+    margin:auto;
+}
+</style>
+</head>
+<body>
+<!-- Logout Card -->
+<div class="card shadow-lg logout-card text-center">
+    <h3 class="mb-3"> Are you sure you want to logout?</h3>
+    <p class="text-muted">You will be redirected to the login page.</p>
+
+    <div class="d-flex justify-content-center gap-3 mt-4">
+        <button class="btn btn-secondary px-4" onclick="cancelLogout()">Cancel</button>
+        <button class="btn btn-danger px-4" onclick="performLogout()">Logout</button>
+    </div>
+</div>
+
+<!-- Scripts -->
+<script>
+// Cancel button redirects based on stored user role
+function cancelLogout(){
+    const user = JSON.parse(localStorage.getItem("user"));
+    if(user && user.role){
+        switch(user.role){
+            case "admin": window.location.href = "admin-dashboard.html"; break;
+            case "teacher": window.location.href = "teacher-dashboard.html"; break;
+            case "parent": window.location.href = "parent-dashboard.html"; break;
+            case "student": window.location.href = "student-dashboard.html"; break;
+            default: window.location.href = "dashboard.html";
+        }
+    } else {
+        window.location.href = "home.html";
+    }
+}
+
+// Logout clears data and goes to login page
+function performLogout(){
+    localStorage.removeItem("user");
+    sessionStorage.clear();
+    window.location.href = "login.html";
+}
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
